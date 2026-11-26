@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◉</div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Pre-token protocols, ranked by implied value — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section class="controls">
+    <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+    <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+    <select id="sort" aria-label="Sort by">
+      <option value="value">Sort: implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day growth</option>
+      <option value="age">Sort: oldest first</option>
+    </select>
+    <div class="tabs" role="tablist">
+      <button id="tab-board" class="tab active" role="tab">Pre-token board</button>
+      <button id="tab-live" class="tab" role="tab">Already trading</button>
+    </div>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="board-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th class="num">× TVL</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="count" class="count"></p>
+  </section>
+
+  <section class="method">
+    <h2>How the radar scores</h2>
+    <p id="method-text"></p>
+    <h2>Read this before you farm</h2>
+    <p>“Records no token” means the snapshot's record carries no token for a protocol — never that it has none. A protocol on this board may still have a token its record does not carry. The implied value is this entry's own claim, worked out from the snapshot's figures; it is not a prediction that a token will be issued, or when, or at what price. Farming costs real gas and real time, and an airdrop may never come. Never send funds to an address from an unofficial post, and never pay anyone who promises you an airdrop.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Radar · model <span id="model-ver"></span> · snapshot as of <span id="asof"></span> · data: DefiLlama public API, fetched once and frozen · no network calls from this page</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
